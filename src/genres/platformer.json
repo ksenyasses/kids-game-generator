@@ -1,0 +1,21 @@
+{
+  "id": "platformer",
+  "name": "Платформер-сборщик",
+  "description": "Беги, прыгай, собирай предметы и доберись до выхода.",
+  "grid": { "width": 30, "height": 12, "cellSize": 48 },
+  "allowedEntities": ["block", "coin", "enemy", "hazard", "exit", "spawn"],
+  "rules": {
+    "win": ["coinsCollected", "touchEntity:exit"],
+    "lose": ["touchEntity:enemy", "fallOff"],
+    "onLose": "respawn"
+  },
+  "editor": {
+    "palette": ["block", "coin", "enemy", "hazard", "exit", "spawn", "eraser"],
+    "sliders": [
+      { "key": "hud.lives", "label": "Жизни", "min": 1, "max": 5, "default": 3 },
+      { "key": "enemy.speed", "label": "Скорость врага", "min": 1, "max": 5, "default": 2 },
+      { "key": "coin.count", "label": "Монеты", "min": 1, "max": 20, "default": 5 }
+    ]
+  },
+  "hints": ["Выбери героя", "Что собирать?", "Кто мешает?"]
+}
